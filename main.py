@@ -14,7 +14,11 @@ INF = 1 << 62
 
 
 def main():
-    in_dir = "/input"
+    # The grader mounts the case at /input and collects answers from
+    # /output; on drivers without those mounts it passes the same
+    # directories through MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR instead.
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     name = os.listdir(in_dir)[0]
     in_path = os.path.join(in_dir, name)
     with open(in_path, "rb") as f:
@@ -73,8 +77,8 @@ def main():
                     heappush(heap, (nd, v))
 
     out_name = name[:-3] + ".out" if name.endswith(".in") else name + ".out"
-    os.makedirs("/output", exist_ok=True)
-    with open(os.path.join("/output", out_name), "w") as f:
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, out_name), "w") as f:
         f.write("\n".join(map(str, ans)))
         f.write("\n")
 
